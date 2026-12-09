@@ -11,9 +11,15 @@ API Sentinel AI is an interactive demo of an API monitoring dashboard. It uses s
 - In **Alerts**, open a warning, acknowledge it, and follow the link to its endpoint.
 - In **Analytics**, choose an endpoint and time range, then export the sample metrics as a CSV.
 
+## Dashboard appearance
+
+Choose **Dark** or **Light** in the navigation bar. Dark emphasizes the response-time chart on charcoal surfaces. Light leads with fleet health on an off-white canvas. Both use the same endpoint observations and model scores. The browser remembers the selection.
+
+[Dark screenshot](docs/dashboard-dark.webp) · [Light screenshot](docs/dashboard-light.webp)
+
 ## Console layout
 
-The Operations Overview links fleet health and incident counts to filtered views. Investigate First ranks high-risk endpoints and opens their AI Insights tabs. Analytics includes endpoint, time-range, and timezone filters, aligned latency and error-rate charts, a numeric table alternative, and a CSV export of the endpoint breakdown. Values are illustrative.
+The Operations Overview links fleet health and incident counts to filtered views. Select Elevated risk to filter the inventory, then open an endpoint’s AI Insights tab. Analytics includes endpoint, time-range, and timezone filters, aligned latency and error-rate charts, a numeric table alternative, and a CSV export of the endpoint breakdown. Values are illustrative.
 
 ## Machine learning
 
