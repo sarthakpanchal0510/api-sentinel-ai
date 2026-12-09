@@ -1,6 +1,6 @@
 # API Sentinel AI
 
-API Sentinel AI is an interactive demo of an API monitoring dashboard. It uses sample data to show endpoint health, latency trends, alerts, and predicted failure risk. Endpoint checks, risk scores, and sign-in are simulated. Your edits and alert acknowledgements are saved in your browser.
+API Sentinel AI is an interactive demo of an API monitoring dashboard. It uses sample data to show endpoint health, latency trends, alerts, and predicted failure risk. Endpoint checks and sign-in are simulated. Two trained forests score the bundled synthetic telemetry windows in the browser. Your edits and alert acknowledgements are saved in your browser.
 
 [Open the live dashboard](https://sarthakpanchal0510.github.io/api-sentinel-ai/)
 
@@ -14,6 +14,35 @@ API Sentinel AI is an interactive demo of an API monitoring dashboard. It uses s
 ## Console layout
 
 The Operations Overview links fleet health and incident counts to filtered views. Investigate First ranks high-risk endpoints and opens their AI Insights tabs. Analytics includes endpoint, time-range, and timezone filters, aligned latency and error-rate charts, a numeric table alternative, and a CSV export of the endpoint breakdown. Values are illustrative.
+
+## Machine learning
+
+**Isolation Forest** flags unusual current measurements. It learns from quiet training runs. **Random Forest** scores the onset of an outage in the next five minutes for endpoints that are still responding. The 0–100 risk score is uncalibrated. In **Endpoints → Payments API → AI Insights**, the browser traverses the trained trees for both results. Added endpoints and already-down endpoints have no eligible sample window.
+
+Both models use ten consecutive one-minute observations. Inputs are latest p95 latency and error percentage, their ten-minute means, and the differences between the means of the final and first three minutes. Only the training label looks ahead. Each simulated run has its own baseline, noise, and scenario (quiet, transient spike, gradual failure, or sudden failure).
+
+### Held-out synthetic evaluation
+
+Training uses 160 complete simulated runs (seeds 0–159). Testing uses 60 separate runs (seeds 160–219), including 37 outages. No windows cross run boundaries. Each uninterrupted warning counts as one alert episode. A timely warning starts within the five minutes preceding outage onset.
+
+| Method | Outages warned | False alert episodes | Median lead on warned outages |
+| --- | ---: | ---: | ---: |
+| Random Forest at 60/100 | 9 of 37 | 22 | 2 minutes |
+| Fixed p95 threshold at 400 ms | 7 of 37 | 6 | 3 minutes |
+
+Isolation Forest reached 37.4% precision and 100% recall against the simulator's per-minute anomaly label (pressure at least 0.4). Its decision threshold was fitted with 3% contamination on quiet training windows. The forecast detected two additional incidents at the cost of more false alerts. These results measure behavior on this generator; performance on real APIs is unknown.
+
+### Reproduce the models
+
+With Python 3.12 and Node.js available, run the following from the repository root. Training regenerates the browser trees, evaluation metrics, and held-out parity fixtures. The Node check compares browser inference with scikit-learn for both forests.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r ml/requirements.txt
+python ml/train.py
+node ml/check.cjs
+```
 
 ## Run locally
 

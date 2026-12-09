@@ -1,0 +1,18 @@
+{
+  "randomForest": {
+    "outages": 37,
+    "warned": 9,
+    "falseAlertEpisodes": 22,
+    "medianLeadMinutes": 2.0
+  },
+  "latencyBaseline": {
+    "outages": 37,
+    "warned": 7,
+    "falseAlertEpisodes": 6,
+    "medianLeadMinutes": 3.0
+  },
+  "isolationForest": {
+    "precision": 0.374,
+    "recall": 1.0
+  }
+}
